@@ -7,6 +7,16 @@ export const MAX_ODDS = 20; // 20 to 1
 // Players with a low or negative balance can still bet this much.
 export const MIN_BET_CAP = 10;
 
+// Players with a negative balance cannot create or accept bets (they can still rank).
+export const NEGATIVE_BALANCE_MESSAGE =
+  "You cannot create or accept bets while your balance is negative";
+
+// Returns an error message, or null when the user may bet.
+export const checkCanBet = async (userId) => {
+  const balance = await getUserBalance(userId);
+  return balance < 0 ? NEGATIVE_BALANCE_MESSAGE : null;
+};
+
 // Returns an error message, or null when the terms are valid.
 export const validateBetTerms = async ({ odds, maxLose, userId }) => {
   const o = parseFloat(odds);
@@ -18,6 +28,7 @@ export const validateBetTerms = async ({ odds, maxLose, userId }) => {
     return "Bet amount must be more than 0";
   }
   const balance = await getUserBalance(userId);
+  if (balance < 0) return NEGATIVE_BALANCE_MESSAGE;
   const cap = Math.max(balance, MIN_BET_CAP);
   if (m > cap) {
     return `Bet amount cannot be more than £${cap.toFixed(2)}`;

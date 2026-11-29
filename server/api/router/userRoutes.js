@@ -3,7 +3,7 @@ import { v4 as uuidv4 } from "uuid";
 import crypto from "crypto";
 import bcrypt from "bcrypt";
 import { authenticateUser, requireAdmin } from "./authMiddleware.js";
-import { getCurrentSeason } from "../../helpers/season.js";
+import { getCurrentSeason, getUserBalance } from "../../helpers/season.js";
 import { sendPasswordResetEmail } from "../../helpers/emailService.js";
 
 const userRoutes = (router) => {
@@ -26,7 +26,8 @@ const userRoutes = (router) => {
   // GET CURRENT USER
   router.get("/users/me", authenticateUser, async (req, res) => {
     const { id, firstName, lastName, email, isAdmin } = req.sessionUser;
-    res.json({ user: { id, firstName, lastName, email, isAdmin } });
+    const balance = await getUserBalance(id);
+    res.json({ user: { id, firstName, lastName, email, isAdmin, balance } });
   });
 
   // GET USERS LEADERBOARD

@@ -173,5 +173,6 @@ When making significant architectural decisions, add them here with:
 ### Bet Rules and Odds
 **Decision**: Odds are written "A to B" = the better bets A to win B (stored `odds = A / B`). The better stakes `maxLose` per accepter. If the bet wins, each accepter pays `maxLose / odds`; if it loses, the better pays each accepter `maxLose`. Logic in `server/helpers/bets.js` and `client/src/helpers/betMath.js` (keep them the same).
 - Odds: 1 to 20 .. 20 to 1. Amount: > 0 and ≤ max(current balance, 10).
+- A user with a negative balance cannot create, edit terms of, or accept bets. They can still rank bakers and unaccept.
 - Owner can edit odds/amount or delete only before anyone accepts. Accept or unaccept only open bets in the current episode, never your own.
 - Rankings are locked on the server for episodes before the current one.
