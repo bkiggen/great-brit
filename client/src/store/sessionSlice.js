@@ -120,6 +120,14 @@ export const { clearSession } = sessionSlice.actions;
 
 export const sessionSelector = (state) => state.session;
 export const selectUser = (state) => state.session.user;
+// Users with a negative balance cannot create or accept bets.
+// Unknown balance (not loaded yet) is allowed; the server checks too.
+export const selectCanBet = (state) => {
+  const balance = state.session.user?.balance;
+  return balance === undefined || balance === null || balance >= 0;
+};
+export const NEGATIVE_BALANCE_MESSAGE =
+  "Your balance is negative, so you cannot create or accept bets. You can still rank bakers.";
 export const selectIsAdmin = (state) => Boolean(state.session.user?.isAdmin);
 export const selectIsAuthenticated = (state) => state.session.isAuthenticated;
 export const selectLoading = (state) => state.session.loading;

@@ -1,7 +1,7 @@
 import { prisma } from "../../index.js";
 import { authenticateUser, requireAdmin } from "./authMiddleware.js";
 import { getCurrentEpisode } from "../../helpers/season.js";
-import { validateBetTerms } from "../../helpers/bets.js";
+import { validateBetTerms, checkCanBet } from "../../helpers/bets.js";
 
 const betInclude = {
   better: true,
@@ -119,6 +119,9 @@ const betRoutes = (router) => {
       if (alreadyAccepted) {
         return res.status(400).json({ message: "You have already accepted this bet" });
       }
+
+      const balanceError = await checkCanBet(userId);
+      if (balanceError) return res.status(403).json({ message: balanceError });
 
       const updatedBet = await prisma.bet.update({
         where: { id: betId },

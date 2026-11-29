@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { sessionSelector } from "store";
+import { selectCanBet, NEGATIVE_BALANCE_MESSAGE } from "store/sessionSlice";
 import {
   Box,
   Button,
@@ -41,6 +42,7 @@ const Bets = ({ episodeId, readOnly = false, admin, filterType = "all" }) => {
   const allBets = useSelector(betsSelector);
   const { user: sessionUser } = useSelector(sessionSelector);
   const users = useSelector(usersSelector);
+  const canBet = useSelector(selectCanBet);
 
   // Filter bets based on filterType
   const bets = React.useMemo(() => {
@@ -184,6 +186,17 @@ const Bets = ({ episodeId, readOnly = false, admin, filterType = "all" }) => {
         </Button>
       );
     } else if (eligibleBet) {
+      if (!canBet) {
+        return (
+          <Tooltip title={NEGATIVE_BALANCE_MESSAGE}>
+            <span>
+              <Button variant="contained" disabled>
+                Accept Bet
+              </Button>
+            </span>
+          </Tooltip>
+        );
+      }
       return (
         <Button
           variant="contained"
@@ -572,6 +585,8 @@ const Bets = ({ episodeId, readOnly = false, admin, filterType = "all" }) => {
                   <Button
                     variant="contained"
                     onClick={() => dispatch(acceptBet(bet.id))}
+                    disabled={!canBet}
+                    title={canBet ? undefined : NEGATIVE_BALANCE_MESSAGE}
                     fullWidth
                   >
                     Accept Bet

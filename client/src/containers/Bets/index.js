@@ -1,4 +1,10 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  fetchMe,
+  selectCanBet,
+  NEGATIVE_BALANCE_MESSAGE,
+} from "store/sessionSlice";
 import {
   Box,
   Typography,
@@ -7,6 +13,7 @@ import {
   Card,
   Button,
   Collapse,
+  Alert,
 } from "@mui/material";
 import {
   LocalOffer,
@@ -21,6 +28,13 @@ import BetTable from "./BetTable";
 const Bets = () => {
   const [activeTab, setActiveTab] = useState(0);
   const [showNewBet, setShowNewBet] = useState(false);
+  const dispatch = useDispatch();
+  const canBet = useSelector(selectCanBet);
+
+  // Refresh balance so the negative-balance rule is current
+  useEffect(() => {
+    dispatch(fetchMe());
+  }, [dispatch]);
 
   const handleTabChange = (event, newValue) => {
     setActiveTab(newValue);
@@ -61,8 +75,15 @@ const Bets = () => {
           Create, accept, and track your bets for the current episode
         </Typography>
 
+        {!canBet && (
+          <Alert severity="warning" sx={{ mb: 3, textAlign: "left" }}>
+            {NEGATIVE_BALANCE_MESSAGE}
+          </Alert>
+        )}
+
         {/* Create New Bet Button */}
         <Button
+          disabled={!canBet}
           variant="contained"
           startIcon={<Add />}
           onClick={() => setShowNewBet(!showNewBet)}
@@ -75,6 +96,10 @@ const Bets = () => {
             "&:hover": {
               background: "linear-gradient(135deg, #a8325a 0%, #c73d67 100%)",
             },
+            "&.Mui-disabled": {
+              background: "#d3d2cb",
+              color: "white",
+            },
           }}
         >
           {showNewBet ? "Cancel" : "Create New Bet"}
@@ -82,7 +107,7 @@ const Bets = () => {
       </Box>
 
       {/* New Bet Form (Collapsible) */}
-      <Collapse in={showNewBet}>
+      <Collapse in={showNewBet && canBet}>
         <Box sx={{ mb: 4 }}>
           <NewBet />
         </Box>
