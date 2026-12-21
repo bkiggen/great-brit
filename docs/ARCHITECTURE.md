@@ -253,5 +253,5 @@ REACT_APP_API_URL=http://localhost:8000
 
 - Server serves React build as static files from `client/build`
 - Catch-all route serves `index.html` for client-side routing
-- Railway deployment configured via `railway.json` and `nixpacks.toml`
+- Railway deployment configured via the Railway service settings and `nixpacks.toml`
 - See `RAILWAY_DEPLOYMENT.md` for detailed deployment guide

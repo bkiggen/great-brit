@@ -150,7 +150,7 @@ A living document of design decisions, quirks, and things to remember when worki
 **Why**: Simpler deployment, single URL, no CORS in production.
 
 **Files**:
-- `railway.json` - Service configuration
+- Railway service settings - build and start commands
 - `nixpacks.toml` - Build configuration
 
 **Impact**:

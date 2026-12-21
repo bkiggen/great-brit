@@ -148,7 +148,7 @@ npx prisma migrate status
 
 ### Build Failures
 - Check Railway build logs
-- Verify `railway.json` configuration
+- Verify the build and start commands in the Railway service settings
 - Ensure all dependencies are in `package.json`
 
 ## Rollback

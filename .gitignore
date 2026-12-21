@@ -19,7 +19,6 @@ client/node_modules
 !/.github/
 
 # Unignore Railway deployment files
-!/railway.json
 !/nixpacks.toml
 !/RAILWAY_DEPLOYMENT.md
 
